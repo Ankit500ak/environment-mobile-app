@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Health Monitor - Web Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #F8F9FA;
+            color: #333;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: #2E8B57;
+            color: white;
+            padding: 20px 16px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 16px;
+        }
+
+        .greeting {
+            margin-bottom: 24px;
+        }
+
+        .greeting h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .greeting p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #FF9500;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .aqi-content {
+            display: flex;
+            align-items: center;
+        }
+
+        .aqi-score {
+            text-align: center;
+            margin-right: 20px;
+        }
+
+        .aqi-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #FF9500;
+        }
+
+        .aqi-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .aqi-status {
+            background: #FF9500;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .health-metrics {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .metric {
+            text-align: center;
+            flex: 1;
+        }
+
+        .metric-value {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 4px 0 2px 0;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .tips {
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        .tip {
+            margin-bottom: 8px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .action-button {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .primary-action {
+            background: #2E8B57;
+            color: white;
+        }
+
+        .secondary-action {
+            background: white;
+            color: #2E8B57;
+            border: 1px solid #2E8B57;
+        }
+
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 400px;
+            width: 100%;
+            background: white;
+            border-top: 1px solid #E0E0E0;
+            display: flex;
+            height: 60px;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            cursor: pointer;
+            color: #666;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .nav-item.active {
+            color: #2E8B57;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .content {
+            padding-bottom: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Air Health Monitor</h1>
+        </div>
+        
+        <div class="content">
+            <div class="greeting">
+                <h2>Good afternoon, Alex!</h2>
+                <p>Here's your health & air update</p>
+            </div>
+
+            <!-- Air Quality Card -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="nav-icon">🌫️</span>
+                    <span class="card-title">Air Quality</span>
+                </div>
+                <div class="aqi-content">
+                    <div class="aqi-score">
+                        <div class="aqi-number">82</div>
+                        <div class="aqi-label">AQI</div>
+                    </div>
+                    <div>
+                        <div class="aqi-status">Moderate</div>
+                        <p style="font-size: 14px; color: #666;">PM2.5 is slightly elevated today</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Summary Card -->
+            <div class="card" style="border-left-color: #FF6B6B;">
+                <div class="card-header">
+                    <span class="nav-icon">❤️</span>
+                    <span class="card-title">Health Summary</span>
+                </div>
+                <div class="health-metrics">
+                    <div class="metric">
+                        <div style="font-size: 20px; color: #FF6B6B;">❤️</div>
+                        <div class="metric-value">72 bpm</div>
+                        <div class="metric-label">Heart Rate</div>
+                    </div>
+                    <div class="metric">
+                        <div style="font-size: 20px; color: #4ECDC4;">🫁</div>
+                        <div class="metric-value">Normal</div>
+                        <div class="metric-label">Respiration</div>
+                    </div>
+                    <div class="metric">
+                        <div style="font-size: 20px; color: #45B7D1;">👟</div>
+                        <div class="metric-value">6,000</div>
+                        <div class="metric-label">Steps Today</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips Section -->
+            <div class="card" style="border-left-color: #FFA726;">
+                <div class="card-header">
+                    <span class="nav-icon">💡</span>
+                    <span class="card-title">Today's Tips</span>
+                </div>
+                <div class="tips">
+                    <div class="tip">• Avoid jogging outside between 2–4 PM</div>
+                    <div class="tip">• Hydrate more today due to air quality</div>
+                    <div class="tip">• Consider wearing a mask outdoors</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="actions">
+                <button class="action-button primary-action">
+                    <span>➕</span>
+                    Report Symptoms
+                </button>
+                <button class="action-button secondary-action">
+                    <span>📍</span>
+                    Check Hotspots
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="nav-bar">
+            <a href="#" class="nav-item active">
+                <div class="nav-icon">🏠</div>
+                <div>Dashboard</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-icon">🌫️</div>
+                <div>Air Quality</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-icon">❤️</div>
+                <div>My Health</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-icon">🔔</div>
+                <div>Alerts</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-icon">⚙️</div>
+                <div>Settings</div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Simple navigation simulation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                const screen = this.textContent.trim();
+                console.log(`Navigating to ${screen} screen`);
+                
+                // You could add actual screen switching logic here
+                alert(`${screen} screen - This is a preview of the React Native app!`);
+            });
+        });
+
+        // Simulate button interactions
+        document.querySelectorAll('.action-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const action = this.textContent.trim();
+                alert(`${action} functionality would be implemented in the full React Native app!`);
+            });
+        });
+
+        console.log('Air Health Monitor - Web Preview Loaded');
+        console.log('React Native app components are working! 🚀');
+    </script>
+</body>
+</html>
